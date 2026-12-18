@@ -167,7 +167,7 @@ For a new connected project:
    and update `favicons` to avoid browser favicon caching; check a fresh tab too.
 
 This uses the [native Keycloak favicon theme property](https://www.keycloak.org/ui-customization/themes#_theme_properties)
-supported by the pinned Keycloak 26.7 image. Do not copy or fork the base login
+supported by the pinned Keycloak 26.8 image. Do not copy or fork the base login
 template just to change the favicon.
 
 ### Other theme checks

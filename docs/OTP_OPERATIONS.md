@@ -14,9 +14,9 @@ A bootstrap admin without an email cannot use that test to establish SMTP delive
 
 | Component | Tested version |
 |---|---|
-| Keycloak | `26.7.0` |
-| Phase Two `keycloak-magic-link` provider | `0.75` |
-| Case Law email-identity provider | `1.1.0`, built against Keycloak `26.7.0` |
+| Keycloak | `26.8.3` |
+| Phase Two `keycloak-magic-link` provider | `0.103` |
+| Case Law email-identity provider | `1.1.0`, built against Keycloak `26.8.3` |
 | Realm administration CLI | `caselaw-auth@0.6.5` |
 
 The providers implement Keycloak internal SPIs. Pin both image arguments and treat

@@ -316,7 +316,7 @@ and diagnose failures. Restoring the realm field alone is not a complete rollbac
 ## References and test scope
 
 - [Keycloak hostname configuration](https://www.keycloak.org/server/hostname)
-- [Keycloak 26.7 hostname provider: realm frontend URL precedence](https://github.com/keycloak/keycloak/blob/26.7.0/services/src/main/java/org/keycloak/url/HostnameV2Provider.java)
+- [Keycloak 26.8 hostname provider: realm frontend URL precedence](https://github.com/keycloak/keycloak/blob/26.8.3/services/src/main/java/org/keycloak/url/HostnameV2Provider.java)
 - [Keycloak reverse proxy requirements](https://www.keycloak.org/server/reverseproxy)
 - [Coolify domains and TLS](https://coolify.io/docs/knowledge-base/domains)
 - [OIDC issuer matching](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig)
