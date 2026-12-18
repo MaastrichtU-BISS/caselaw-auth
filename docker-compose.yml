@@ -63,6 +63,9 @@ services:
       LAWNOTATION_AUTH_TERMS_URL: ${LAWNOTATION_AUTH_TERMS_URL:-https://app.lawnotation.org/terms-of-service}
       LAWNOTATION_AUTH_PRIVACY_URL: ${LAWNOTATION_AUTH_PRIVACY_URL:-https://app.lawnotation.org/privacy-policy}
       LAWNOTATION_AUTH_COOKIES_URL: ${LAWNOTATION_AUTH_COOKIES_URL:-}
+      AUD2SEM_AUTH_TERMS_URL: ${AUD2SEM_AUTH_TERMS_URL:-https://next.aicoustics.org/terms-of-service}
+      AUD2SEM_AUTH_PRIVACY_URL: ${AUD2SEM_AUTH_PRIVACY_URL:-https://next.aicoustics.org/privacy-policy}
+      AUD2SEM_AUTH_COOKIES_URL: ${AUD2SEM_AUTH_COOKIES_URL:-}
 
 volumes:
   keycloak-db-data:

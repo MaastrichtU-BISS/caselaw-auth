@@ -1,0 +1,82 @@
+/* Aud2sem brand layer for the inherited Case Law account-console coverage. */
+
+:root {
+  --aud2sem-opal-50: #f6ffff;
+  --aud2sem-opal-100: #e8f6f6;
+  --aud2sem-opal-200: #b4d3d3;
+  --aud2sem-opal-400: #60a1a1;
+  --aud2sem-opal-500: #438686;
+  --aud2sem-opal-600: #266363;
+  --aud2sem-opal-700: #114848;
+  --aud2sem-opal-800: #062e2e;
+
+  --cle-bg: var(--aud2sem-opal-50);
+  --cle-surface-subtle: var(--aud2sem-opal-100);
+  --cle-surface-muted: #dbeeee;
+  --cle-card: #ffffff;
+  --cle-border: #cfe4e4;
+  --cle-border-subtle: #e2f1f1;
+  --cle-border-strong: var(--aud2sem-opal-200);
+  --cle-text: var(--aud2sem-opal-800);
+  --cle-text-body: var(--aud2sem-opal-700);
+  --cle-muted: #4b7070;
+  --cle-primary: var(--aud2sem-opal-600);
+  --cle-primary-hover: var(--aud2sem-opal-700);
+  --cle-danger: #b4232d;
+  --cle-focus: rgba(38, 99, 99, 0.22);
+  --cle-radius-sm: 8px;
+  --cle-radius-md: 10px;
+  --cle-shadow-sm: 0 1px 3px rgba(6, 46, 46, 0.07);
+  --cle-sans:
+    Roboto, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica,
+    Arial, sans-serif;
+}
+
+.pf-v5-c-masthead {
+  border-top: 3px solid var(--aud2sem-opal-500);
+}
+
+.pf-v5-c-masthead__brand,
+.pf-v5-c-brand {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.6rem;
+}
+
+.pf-v5-c-masthead__brand::before,
+.pf-v5-c-brand::before {
+  background: url("../img/aud2sem-mark.svg") center / contain no-repeat;
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+.pf-v5-c-masthead__brand::after,
+.pf-v5-c-brand::after {
+  color: var(--aud2sem-opal-600);
+  content: "Aud2sem";
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.pf-v5-c-nav__link.pf-m-current,
+.pf-v5-c-nav__item.pf-m-current > .pf-v5-c-nav__link,
+.pf-v5-c-nav__link[aria-current="page"] {
+  background-color: var(--aud2sem-opal-100);
+  color: var(--aud2sem-opal-700);
+}
+
+.pf-v5-c-card,
+.pf-v5-c-panel {
+  box-shadow: var(--cle-shadow-sm);
+}
+
+.pf-v5-c-button.pf-m-primary {
+  background-color: var(--aud2sem-opal-600);
+}
+
+.pf-v5-c-button.pf-m-primary:hover {
+  background-color: var(--aud2sem-opal-700);
+}

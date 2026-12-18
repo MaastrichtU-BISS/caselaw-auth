@@ -1,0 +1,82 @@
+<!doctype html>
+<html class="login-pf" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aud2sem authentication theme preview</title>
+    <link rel="icon" type="image/svg+xml" href="login/resources/img/aud2sem-mark.svg" />
+    <link rel="stylesheet" href="../caselaw/login/resources/css/caselaw-login-v10.css" />
+    <link rel="stylesheet" href="login/resources/css/aud2sem-login-v1.css" />
+  </head>
+  <body>
+    <main class="login-pf-page">
+      <section class="card-pf" aria-labelledby="kc-page-title">
+        <header class="login-pf-header">
+          <h1 id="kc-page-title">Sign in to Aud2sem</h1>
+          <p class="cle-auth-intro">Enter your email address and we will send you a 6-digit login code.</p>
+        </header>
+
+        <div id="kc-content">
+          <div id="kc-content-wrapper">
+            <form id="kc-form" action="#" method="post">
+              <div class="form-group">
+                <label for="username">Email address</label>
+                <input id="username" class="form-control" type="email" value="researcher@maastrichtuniversity.nl" />
+              </div>
+              <div id="kc-form-buttons">
+                <input id="kc-login" class="btn btn-primary" type="submit" value="Continue" />
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cle-login-footer" aria-label="Related links">
+      <p>Authentication managed by BISS Institute</p>
+      <nav aria-label="Institution and product links">
+        <a href="https://next.aicoustics.org/">Aud2sem</a>
+        <a href="https://www.maastrichtuniversity.nl/research/brightlands-institute-smart-society">BISS Institute</a>
+      </nav>
+      <nav aria-label="Legal">
+        <a href="https://next.aicoustics.org/terms-of-service">Terms of Service</a>
+        <a href="https://next.aicoustics.org/privacy-policy">Privacy Policy</a>
+      </nav>
+    </footer>
+
+    <script>
+      if (new URLSearchParams(location.search).get("step") === "otp") {
+        document.getElementById("kc-page-title").textContent = "Check your email";
+        document.querySelector(".cle-auth-intro").textContent = "Enter the 6-digit code sent to your email address.";
+        document.getElementById("kc-content-wrapper").innerHTML = `
+          <div id="kc-username" class="cle-identity">
+            <span id="kc-attempted-username">researcher@maastrichtuniversity.nl</span>
+            <a id="reset-login" href="#">Change</a>
+          </div>
+          <form id="kc-form" action="#" method="post">
+            <div class="form-group">
+              <label for="otp">6-digit code</label>
+              <div class="cle-otp-control is-enhanced is-complete" data-otp-control>
+                <div class="cle-otp-slots" aria-hidden="true">
+                  <span class="cle-otp-slot">4</span>
+                  <span class="cle-otp-slot">8</span>
+                  <span class="cle-otp-slot">2</span>
+                  <span class="cle-otp-slot">9</span>
+                  <span class="cle-otp-slot">1</span>
+                  <span class="cle-otp-slot">6</span>
+                </div>
+              </div>
+              <p class="cle-field-meta">Code expires in 10 minutes.</p>
+            </div>
+            <div id="kc-form-buttons">
+              <input id="kc-submit" class="btn btn-primary" type="submit" value="Sign in" />
+            </div>
+            <div class="cle-resend-row">
+              <input id="kc-resend" class="btn btn-default" type="submit" value="Send a new code" />
+            </div>
+          </form>
+        `;
+      }
+    </script>
+  </body>
+</html>

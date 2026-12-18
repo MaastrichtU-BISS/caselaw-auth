@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm'
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8')
 
 test('each login theme declares its own local project favicon', async () => {
-  for (const [theme, asset] of [['caselaw', 'caselaw-favicon-v1.svg'], ['digimach', 'digimach-mark.svg'], ['bizzash', 'bizzy-favicon-v4.svg'], ['bizzy', 'bizzy-favicon-v4.svg'], ['lawnotation', 'lawnotation-mark-v1.svg']]) {
+  for (const [theme, asset] of [['caselaw', 'caselaw-favicon-v1.svg'], ['digimach', 'digimach-mark.svg'], ['bizzash', 'bizzy-favicon-v4.svg'], ['bizzy', 'bizzy-favicon-v4.svg'], ['lawnotation', 'lawnotation-mark-v1.svg'], ['aud2sem', 'aud2sem-mark.svg']]) {
     const properties = await read(`themes/${theme}/login/theme.properties`)
     assert.ok(properties.split('\n').includes(`favicons=img/${asset}`))
     const svg = await read(`themes/${theme}/login/resources/img/${asset}`)
@@ -107,6 +107,8 @@ test('both login themes keep the footer in normal document flow', async () => {
   assert.doesNotMatch(digimach, /\.cle-login-footer\s*\{[^}]*position:\s*(?:fixed|absolute)/)
   const lawnotation = await read('themes/lawnotation/login/resources/css/lawnotation-login-v1.css')
   assert.doesNotMatch(lawnotation, /\.cle-login-footer\s*\{[^}]*position:\s*(?:fixed|absolute)/)
+  const aud2sem = await read('themes/aud2sem/login/resources/css/aud2sem-login-v1.css')
+  assert.doesNotMatch(aud2sem, /\.cle-login-footer\s*\{[^}]*position:\s*(?:fixed|absolute)/)
 })
 
 test('the OTP presentation keeps one sanitized field in sync with six visual slots', async () => {
@@ -316,4 +318,56 @@ test('the Bizzy email theme wraps every email it sends in one layout, in English
   assert.match(en, /^otpSubject=Your Bizzy sign-in code$/m)
   assert.match(nl, /^otpSubject=Je inlogcode voor Bizzy$/m)
   assert.match(en, /^otpValid=Valid for 10 minutes$/m)
+})
+
+test('the Aud2sem login, account, and email themes inherit coverage and apply the opal brand', async () => {
+  const login = await read('themes/aud2sem/login/theme.properties')
+  const loginCss = await read('themes/aud2sem/login/resources/css/aud2sem-login-v1.css')
+  const account = await read('themes/aud2sem/account/theme.properties')
+  const accountCss = await read('themes/aud2sem/account/resources/css/aud2sem-account-v1.css')
+  const mark = await read('themes/aud2sem/login/resources/img/aud2sem-mark.svg')
+  const compose = await read('docker-compose.yml')
+
+  assert.match(login, /^parent=caselaw$/m)
+  assert.match(login, /^styles=css\/caselaw-login-v10\.css css\/aud2sem-login-v1\.css$/m)
+  assert.match(login, /^scripts=js\/otp-input-v1\.js$/m)
+  assert.match(login, /^legalTermsUrl=\$\{env\.AUD2SEM_AUTH_TERMS_URL:https:\/\/next\.aicoustics\.org\/terms-of-service\}$/m)
+  assert.match(login, /^legalPrivacyUrl=\$\{env\.AUD2SEM_AUTH_PRIVACY_URL:https:\/\/next\.aicoustics\.org\/privacy-policy\}$/m)
+  assert.match(login, /^legalCookiesUrl=\$\{env\.AUD2SEM_AUTH_COOKIES_URL:\}$/m)
+  assert.doesNotMatch(login, /caselawexplorer/)
+  for (const key of ['TERMS', 'PRIVACY', 'COOKIES']) {
+    assert.match(compose, new RegExp(`^\\s+AUD2SEM_AUTH_${key}_URL: \\$\\{AUD2SEM_AUTH_${key}_URL:-`, 'm'))
+  }
+
+  assert.match(loginCss, /--aud2sem-opal-50: #f6ffff;/)
+  assert.match(loginCss, /--aud2sem-opal-600: #266363;/)
+  assert.match(loginCss, /content: "Aud2sem";/)
+  assert.match(loginCss, /aud2sem-mark\.svg/)
+  assert.doesNotMatch(loginCss, /@import|fonts\.googleapis|fonts\.gstatic|https?:\/\//)
+  assert.doesNotMatch(loginCss, /CASE LAW EXPLORER/)
+
+  assert.match(account, /^parent=caselaw$/m)
+  assert.match(account, /^styles=css\/caselaw-account\.css css\/aud2sem-account-v1\.css$/m)
+  assert.match(accountCss, /content: "Aud2sem";/)
+  assert.match(mark, /viewBox="0 0 32 32"/)
+
+  const emailProps = await read('themes/aud2sem/email/theme.properties')
+  const emailLayout = await read('themes/aud2sem/email/html/template.ftl')
+  const emailEn = await read('themes/aud2sem/email/messages/messages_en.properties')
+  assert.match(emailProps, /^parent=base$/m)
+  assert.match(emailProps, /^locales=en$/m)
+  assert.doesNotMatch(emailEn, /^[^#=]+=.*[^']'[^']/m)
+  assert.match(emailLayout, /role="presentation"/)
+  assert.doesNotMatch(emailLayout, /<script|fonts\.googleapis|@import|<link\b/i)
+  assert.match(emailLayout, />Aud2sem<\/a>/)
+  for (const name of ['otp-email', 'magic-link-email', 'magic-link-continuation-email', 'executeActions', 'email-verification', 'email-update-confirmation', 'password-reset', 'email-test']) {
+    const html = await read(`themes/aud2sem/email/html/${name}.ftl`)
+    const text = await read(`themes/aud2sem/email/text/${name}.ftl`)
+    assert.match(html, /<#import "template\.ftl" as layout>/)
+    assert.match(text, /^<#ftl output_format="plainText">/)
+    for (const key of [...`${html}\n${text}`.matchAll(/msg\("(\w+)"/g)].map(m => m[1])) {
+      if (key.startsWith('requiredAction')) continue
+      assert.match(emailEn, new RegExp(`^${key}=`, 'm'), `${key} missing in English`)
+    }
+  }
 })
