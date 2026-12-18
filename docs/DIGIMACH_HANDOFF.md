@@ -55,7 +55,7 @@ to use the shared URL until step 4.
 The correct sender is **`no-reply@digimach.eu`**, confirmed by the project owner
 and matching the realm's saved From address. SMTP is already configured; **no
 sender, SMTP-password or mail-DNS change is required for the auth-domain move**.
-The existing transport is `live.smtp.mailtrap.io`, port `587`, authenticated,
+The existing transport is `smtp.lettermint.co`, port `587`, authenticated,
 STARTTLS enabled, implicit SSL disabled. Leave those credentials in Keycloak.
 
 Include actual OTP receipt in the cutover acceptance test. If using Keycloak's
