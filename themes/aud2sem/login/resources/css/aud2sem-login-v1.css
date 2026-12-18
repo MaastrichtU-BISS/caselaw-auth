@@ -1,0 +1,269 @@
+/*
+  Aud2sem brand layer for the shared Case Law authentication UI.
+
+  caselaw-login-v10.css is loaded before this file from the parent theme. It
+  owns the Keycloak and OTP coverage; this file only changes the visual voice.
+  The palette mirrors Aud2sem's Tailwind opal scale (#F6FFFF to #062E2E), the
+  curved opal-200 header arc of the Nuxt app, and its circular play mark.
+*/
+
+:root {
+  --aud2sem-opal-50: #f6ffff;
+  --aud2sem-opal-100: #e8f6f6;
+  --aud2sem-opal-200: #b4d3d3;
+  --aud2sem-opal-300: #81b1b1;
+  --aud2sem-opal-400: #60a1a1;
+  --aud2sem-opal-500: #438686;
+  --aud2sem-opal-600: #266363;
+  --aud2sem-opal-700: #114848;
+  --aud2sem-opal-800: #062e2e;
+
+  --cle-bg: var(--aud2sem-opal-50);
+  --cle-surface: #ffffff;
+  --cle-surface-soft: var(--aud2sem-opal-100);
+  --cle-border: #cfe4e4;
+  --cle-border-strong: var(--aud2sem-opal-200);
+  --cle-text: var(--aud2sem-opal-800);
+  --cle-muted: #4b7070;
+  --cle-primary: var(--aud2sem-opal-600);
+  --cle-primary-hover: var(--aud2sem-opal-700);
+  --cle-primary-soft: var(--aud2sem-opal-100);
+  --cle-danger: #b4232d;
+  --cle-focus: rgba(38, 99, 99, 0.22);
+  --cle-shadow: 0 24px 64px rgba(6, 46, 46, 0.14);
+}
+
+html.login-pf,
+html.login-pf body {
+  background: var(--aud2sem-opal-50) !important;
+}
+
+.login-pf body {
+  font-family:
+    Roboto,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.008em;
+}
+
+/* Soft acoustic arcs in opal-200 echo Aud2sem's curved header dome and audio focus. */
+.login-pf body::before {
+  background-image:
+    radial-gradient(ellipse 90% 48% at 50% -12%, rgba(180, 211, 211, 0.55) 0%, rgba(180, 211, 211, 0.18) 54%, transparent 74%),
+    radial-gradient(circle at 86% 88%, rgba(129, 177, 177, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 14% 82%, rgba(180, 211, 211, 0.18) 0%, transparent 40%);
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.login-pf-page .card-pf {
+  border: 1px solid rgba(180, 211, 211, 0.85);
+  border-top: 4px solid var(--aud2sem-opal-500);
+  border-radius: 12px;
+  box-shadow: var(--cle-shadow);
+}
+
+/* Circular play mark matching public/favicon.svg in MaastrichtU-BISS/aud2sem. */
+.login-pf-page .card-pf::before {
+  align-items: center;
+  background: url("../img/aud2sem-mark.svg") left center / 32px 32px no-repeat;
+  border: 0;
+  color: var(--aud2sem-opal-600);
+  content: "Aud2sem";
+  display: flex;
+  font-size: 21px;
+  font-weight: 700;
+  height: 32px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 30px;
+  padding-left: 44px;
+  text-transform: none;
+}
+
+#kc-page-title,
+.login-pf-page .card-pf h1 {
+  color: var(--aud2sem-opal-700);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+#kc-username,
+.cle-identity {
+  background: var(--cle-surface-soft);
+  border-color: var(--cle-border);
+}
+
+#kc-attempted-username {
+  color: var(--aud2sem-opal-700);
+}
+
+.pf-c-form__label,
+.control-label,
+label {
+  color: var(--aud2sem-opal-700);
+}
+
+/* Keep labels stacked above controls across Keycloak PatternFly/Bootstrap variants. */
+#kc-form .form-group,
+#kc-form .pf-c-form__group {
+  display: block;
+}
+
+#kc-form .form-group > [class*="col-"],
+#kc-form .pf-c-form__group-label,
+#kc-form .pf-c-form__group-control {
+  float: none;
+  padding-left: 0;
+  padding-right: 0;
+  width: 100%;
+}
+
+#kc-form .form-group > label,
+#kc-form .form-group > .control-label,
+#kc-form .pf-c-form__group-label label,
+#kc-form .pf-c-form__group-label .pf-c-form__label {
+  display: block;
+  width: 100%;
+}
+
+.form-control,
+.pf-c-form-control,
+.pf-v5-c-form-control,
+.pf-v5-c-text-input-group,
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  border-color: var(--cle-border-strong);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(6, 46, 46, 0.04);
+}
+
+#kc-form .form-control,
+#kc-form .pf-c-form-control,
+#kc-form .pf-v5-c-form-control,
+#kc-form .pf-v5-c-text-input-group,
+#kc-form input[type="text"],
+#kc-form input[type="password"],
+#kc-form input[type="email"] {
+  display: block;
+  width: 100%;
+}
+
+#kc-form .pf-c-input-group,
+#kc-form .pf-v5-c-input-group,
+#kc-form .pf-v5-c-text-input-group {
+  width: 100%;
+}
+
+#kc-form .pf-c-input-group .form-control,
+#kc-form .pf-c-input-group .pf-c-form-control,
+#kc-form .pf-v5-c-input-group .pf-v5-c-form-control {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.form-control:hover,
+.pf-c-form-control:hover,
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="email"]:hover,
+.cle-otp-control:hover .cle-otp-slot {
+  border-color: var(--aud2sem-opal-400);
+}
+
+.cle-otp-slot {
+  border-color: var(--cle-border-strong);
+  border-radius: 8px;
+  color: var(--aud2sem-opal-800);
+}
+
+.cle-otp-control:focus-within .cle-otp-slot {
+  border-color: var(--aud2sem-opal-400);
+}
+
+.cle-otp-control.is-complete .cle-otp-slot {
+  background: var(--aud2sem-opal-100);
+  border-color: var(--aud2sem-opal-400);
+}
+
+.cle-field-meta {
+  color: var(--cle-muted);
+}
+
+.pf-c-button,
+.btn {
+  border-radius: 8px;
+}
+
+.pf-c-button.pf-m-primary,
+.btn-primary,
+#kc-login,
+#kc-submit,
+#kc-form-buttons input[type="submit"]:not(#kc-resend) {
+  background: var(--aud2sem-opal-600);
+  border-color: var(--aud2sem-opal-600);
+}
+
+.pf-c-button.pf-m-primary:hover,
+.btn-primary:hover,
+#kc-login:hover,
+#kc-submit:hover,
+#kc-form-buttons input[type="submit"]:not(#kc-resend):hover {
+  background: var(--aud2sem-opal-700);
+  border-color: var(--aud2sem-opal-700);
+}
+
+.cle-resend-row,
+#kc-select-try-another-way-form {
+  border-color: var(--cle-border);
+}
+
+#try-another-way {
+  color: var(--cle-muted);
+}
+
+#try-another-way:hover {
+  color: var(--aud2sem-opal-800);
+}
+
+#try-another-way::after {
+  color: var(--aud2sem-opal-600);
+}
+
+#kc-social-providers .pf-c-button:hover,
+#kc-social-providers .btn:hover,
+#kc-authenticator-selection-form .pf-c-button:hover,
+#kc-authenticator-selection-form .btn:hover {
+  background: var(--aud2sem-opal-100);
+  border-color: var(--cle-border-strong);
+}
+
+.login-pf .cle-login-footer p,
+.login-pf .cle-login-footer a {
+  color: var(--cle-muted);
+}
+
+.login-pf .cle-login-footer a:hover {
+  color: var(--aud2sem-opal-700);
+}
+
+.login-pf .cle-login-footer a + a {
+  border-color: var(--aud2sem-opal-200);
+}
+
+@media (max-width: 520px) {
+  .login-pf-page .card-pf {
+    border-radius: 10px;
+  }
+
+  .login-pf-page .card-pf::before {
+    margin-bottom: 24px;
+  }
+}
