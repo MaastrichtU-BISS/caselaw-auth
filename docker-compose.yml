@@ -13,8 +13,8 @@ services:
     build:
       context: .
       args:
-        KEYCLOAK_VERSION: ${KEYCLOAK_VERSION:-26.7.0}
-        MAGIC_LINK_VERSION: ${MAGIC_LINK_VERSION:-0.75}
+        KEYCLOAK_VERSION: ${KEYCLOAK_VERSION:-26.8.3}
+        MAGIC_LINK_VERSION: ${MAGIC_LINK_VERSION:-0.103}
     restart: unless-stopped
     depends_on:
       - keycloak-db

@@ -10,12 +10,12 @@ const packageJson = JSON.parse(await readFile(
 ))
 
 test('the tested OTP version matrix matches every production default', () => {
-  assert.match(dockerfile, /^ARG KEYCLOAK_VERSION=26\.7\.0$/m)
-  assert.match(dockerfile, /^ARG MAGIC_LINK_VERSION=0\.75$/m)
-  assert.match(compose, /KEYCLOAK_VERSION:-26\.7\.0/)
-  assert.match(compose, /MAGIC_LINK_VERSION:-0\.75/)
-  assert.match(operations, /\| Keycloak \| `26\.7\.0` \|/)
-  assert.match(operations, /\| Phase Two `keycloak-magic-link` provider \| `0\.75` \|/)
+  assert.match(dockerfile, /^ARG KEYCLOAK_VERSION=26\.8\.3$/m)
+  assert.match(dockerfile, /^ARG MAGIC_LINK_VERSION=0\.103$/m)
+  assert.match(compose, /KEYCLOAK_VERSION:-26\.8\.3/)
+  assert.match(compose, /MAGIC_LINK_VERSION:-0\.103/)
+  assert.match(operations, /\| Keycloak \| `26\.8\.3` \|/)
+  assert.match(operations, /\| Phase Two `keycloak-magic-link` provider \| `0\.103` \|/)
   assert.match(operations, /\| Case Law email-identity provider \| `1\.1\.0`/)
   assert.match(dockerfile, /caselaw-email-identity-1\.1\.0\.jar/)
   const escapedVersion = packageJson.version.replaceAll('.', '\\.')
